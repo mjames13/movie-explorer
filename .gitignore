@@ -1,0 +1,11 @@
+# keys and local settings never go to GitHub
+.env
+*.local.js
+.dev.vars
+.wrangler/
+
+# system and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+node_modules/
