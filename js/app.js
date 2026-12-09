@@ -118,6 +118,12 @@ $(function () {
   });
   showView(viewFromHash(), false);
 
+  // the skip link would change the # and open the Home view, so it only moves focus instead
+  $(".skip-link").on("click", function (e) {
+    e.preventDefault();
+    $("#main").trigger("focus");
+  });
+
   $("#menuToggle").on("click", function () {
     var open = !$("#mainNav").hasClass("open");
     $("#mainNav").toggleClass("open", open);

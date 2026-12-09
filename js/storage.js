@@ -81,6 +81,22 @@ function isInList(name, movieId) {
   return findIndex(lists[name], movieId) != -1;
 }
 
+// the details answer has "genres" ([{ id, name }]) instead of "genre_ids", so get the ids from it
+function genreIdsOf(movie) {
+  if (Array.isArray(movie.genre_ids)) {
+    return movie.genre_ids.slice(0, 5);
+  }
+  var ids = [];
+  if (Array.isArray(movie.genres)) {
+    for (var i = 0; i < movie.genres.length && ids.length < 5; i++) {
+      if (movie.genres[i] && typeof movie.genres[i].id == "number") {
+        ids.push(movie.genres[i].id);
+      }
+    }
+  }
+  return ids;
+}
+
 // only the information needed to show the movie card is stored
 function smallMovie(movie) {
   return {
@@ -90,7 +106,7 @@ function smallMovie(movie) {
     release_date: typeof movie.release_date == "string" ? movie.release_date : "",
     vote_average: typeof movie.vote_average == "number" ? movie.vote_average : null,
     vote_count: typeof movie.vote_count == "number" ? movie.vote_count : 0,
-    genre_ids: Array.isArray(movie.genre_ids) ? movie.genre_ids.slice(0, 5) : []
+    genre_ids: genreIdsOf(movie)
   };
 }
 

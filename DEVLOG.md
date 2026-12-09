@@ -54,3 +54,9 @@ Individual project, so this log is used in place of team meeting minutes.
 
 - Redid the About page with my photo, course info, project numbers and a small slide-up animation.
 - Updated the README with screenshots and wrote the project report.
+
+**Final check - bugs fixed**
+- Movies saved from the details window showed "Genre not listed" on the Favorites page. The details answer
+  has `genres` instead of `genre_ids`, so `storage.js` now takes the ids from `genres` when needed.
+- The "Skip to main content" link changed the address to `#main`, which opened the Home view. It now only
+  moves focus to the main content and stays on the same view.

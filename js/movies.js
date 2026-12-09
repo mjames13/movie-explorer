@@ -513,6 +513,7 @@ function languageName(code) {
 }
 
 function showDetails(movie, cast, castFailed) {
+  movie.genre_ids = genreIdsOf(movie); // so the card genres still work if this movie is saved
   state.movies[movie.id] = movie;
   $("#detailsTitle").text(movie.title || "Movie Details");
   var $body = $("#detailsBody").empty().removeClass("loading error");
