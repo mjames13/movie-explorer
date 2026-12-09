@@ -53,8 +53,37 @@ AI-assisted development (Claude) was approved for this project. This log records
 - How `onSearchTyping()` waits 300 ms (debounce) before asking for suggestions.
 - How `storage.js` checks saved data before using it.
 
+## 2026-12-09 - Worker, GitHub Pages and live testing
+
+**What I did**
+- Made a TMDB account, got the API Read Access Token and created the Cloudflare Worker `movie-explorer-api`.
+- Pasted `worker/worker.js` into the Worker and saved the token as an encrypted secret called `TMDB_TOKEN`.
+  The token is only in Cloudflare, not in this repository or the website files.
+- Put the Worker address in `js/api.js`, uploaded the project to GitHub and turned on GitHub Pages.
+
+**Testing on the live site (real TMDB data)**
+- Home loads 10 popular and 10 top-rated movies with posters.
+- Autocomplete shows suggestions after 2 letters ("inter" -> Inter, Inter Nos...).
+- Search for "inception" found 13 movies. Sorting the page by rating works.
+- Browse Action sorted by rating showed 130 pages and Next went to page 2.
+- Details dialog showed release date, genres, runtime, rating, language, studios, countries and 10 cast members.
+- Favorites and Watchlist add/remove worked and the counters updated.
+- Opening the Worker address directly shows "Unknown request." and a movie that does not exist gives 404.
+  The token never showed up in any response.
+- No errors in the browser console.
+
+**Problem found and fixed**
+- Sorting by Title A-Z started with strange entries like "!" and "#". I added `vote_count.gte=50`
+  for that sort so it lists real movies.
+- One of my test files still expected the old placeholder Worker address, so I updated the test.
+
+**WAVE results (live site)**
+- 0 errors, 0 contrast errors, AIM score 9.8 / 10.
+- 8 alerts: 7 "broken same-page link" and 1 "redundant link". The nav links use `#home`, `#discover` etc.
+  for the single-page routing, so there is no element with that id on purpose. The redundant link is
+  the "Movie Explorer" logo and "Home" both going to `#home`. Both are alerts, not errors, and the links work.
+- WAVE shows "Could not reach the movie service" because WAVE loads the page from its own website,
+  and my Worker only answers requests from my GitHub Pages site. That message is the app's error handling working.
+
 ## Still to do
-- Get the TMDB API Read Access Token and deploy the Cloudflare Worker.
-- Create the GitHub repository and turn on GitHub Pages.
-- Test the live website with real TMDB data.
-- Run the WAVE accessibility evaluation on the live website and record the real results.
+- Take screenshots and write the PDF report.
