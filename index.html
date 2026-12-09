@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Movie Explorer - search movies, browse by genre, see popular and top-rated movies, and keep your own Favorites and Watchlist. Uses the TMDB API.">
+  <title>Home | Movie Explorer</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <a href="#main" class="skip-link">Skip to main content</a>
+
+  <!-- ===== header and main navigation ===== -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#home" class="logo" data-view="home">🎬 Movie Explorer</a>
+      <!-- menu button, only shown on small screens -->
+      <button type="button" class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mainNav">Menu</button>
+      <nav id="mainNav" class="main-nav" aria-label="Main menu">
+        <ul>
+          <li><a href="#home" data-view="home">Home</a></li>
+          <li><a href="#discover" data-view="discover">Discover Movies</a></li>
+          <li><a href="#favorites" data-view="favorites">Favorites <span class="count" id="favCount">0</span></a></li>
+          <li><a href="#watchlist" data-view="watchlist">Watchlist <span class="count" id="watchCount">0</span></a></li>
+          <li><a href="#about" data-view="about">About</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- message shown when the app can't run properly (no API, no saving, jQuery missing) -->
+  <div id="appMessage" class="app-message" role="alert" hidden></div>
+
+  <main id="main" tabindex="-1">
+
+    <!-- ===== HOME ===== -->
+    <section id="view-home" class="view" aria-labelledby="homeTitle">
+      <div class="intro">
+        <h1 id="homeTitle" tabindex="-1">Movie Explorer</h1>
+        <p>Find something to watch. Search for any movie, browse by genre, check out what is popular right now, and save movies to your own Favorites and Watchlist.</p>
+        <a href="#discover" class="btn" data-view="discover">Discover Movies</a>
+      </div>
+
+      <section class="movie-section" aria-labelledby="popularTitle">
+        <h2 id="popularTitle">Popular Movies</h2>
+        <div class="status" id="popularStatus" aria-live="polite"></div>
+        <ul class="movie-grid" id="popularList"></ul>
+      </section>
+
+      <section class="movie-section" aria-labelledby="topTitle">
+        <h2 id="topTitle">Top-Rated Movies</h2>
+        <div class="status" id="topStatus" aria-live="polite"></div>
+        <ul class="movie-grid" id="topList"></ul>
+      </section>
+    </section>
+
+    <!-- ===== DISCOVER MOVIES ===== -->
+    <section id="view-discover" class="view" aria-labelledby="discoverTitle" hidden>
+      <h1 id="discoverTitle" tabindex="-1">Discover Movies</h1>
+      <p class="hint">There are two ways to find movies: search by title or keyword, or browse a genre. TMDB does not allow both at the same time, so they are separate.</p>
+
+      <div class="discover-panels">
+        <!-- way 1: keyword search with suggestions -->
+        <form id="searchForm" class="panel" role="search" novalidate>
+          <h2>Search by Title or Keyword</h2>
+          <label for="searchInput">Movie title or keyword</label>
+          <div class="search-box">
+            <input type="text" id="searchInput" maxlength="100" autocomplete="off" placeholder="e.g. Toy Story"
+                   role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="suggestions"
+                   aria-describedby="searchHelp">
+            <ul id="suggestions" class="suggestions" role="listbox" aria-label="Movie suggestions" hidden></ul>
+          </div>
+          <p id="searchHelp" class="small-text">Suggestions appear after 2 letters. Use the arrow keys and Enter to pick one.</p>
+          <div class="button-row">
+            <button type="submit" class="btn" id="searchBtn">Search</button>
+            <button type="button" class="btn btn-light" id="clearBtn">Clear</button>
+          </div>
+          <p id="searchError" class="form-error" role="alert"></p>
+        </form>
+
+        <!-- way 2: browse by genre with server-side sorting -->
+        <form id="browseForm" class="panel" novalidate>
+          <h2>Browse by Genre</h2>
+          <label for="genreSelect">Genre</label>
+          <select id="genreSelect">
+            <option value="">All Genres</option>
+          </select>
+          <label for="browseSort">Sort by</label>
+          <select id="browseSort">
+            <option value="popularity.desc">Most popular</option>
+            <option value="vote_average.desc">Highest rated</option>
+            <option value="primary_release_date.desc">Newest release</option>
+            <option value="primary_release_date.asc">Oldest release</option>
+            <option value="title.asc">Title (A to Z)</option>
+          </select>
+          <div class="button-row">
+            <button type="submit" class="btn" id="browseBtn">Browse</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- results for whichever way was used last -->
+      <section class="results" aria-labelledby="resultsTitle">
+        <div class="results-head">
+          <h2 id="resultsTitle">Results</h2>
+          <div class="page-sort" id="pageSortBox" hidden>
+            <label for="pageSort">Sort this page</label>
+            <select id="pageSort">
+              <option value="relevance">Best match</option>
+              <option value="rating">Highest rated</option>
+              <option value="newest">Newest release</option>
+              <option value="oldest">Oldest release</option>
+              <option value="title">Title (A to Z)</option>
+            </select>
+          </div>
+        </div>
+        <p id="resultsInfo" class="results-info" aria-live="polite">Search for a movie or pick a genre to see results.</p>
+        <div class="status" id="resultsStatus" aria-live="polite"></div>
+        <ul class="movie-grid" id="resultsList"></ul>
+        <nav class="pagination" id="pagination" aria-label="Results pages" hidden>
+          <button type="button" class="btn btn-light" id="prevPage">&lsaquo; Previous</button>
+          <span id="pageInfo" class="page-info" aria-live="polite"></span>
+          <button type="button" class="btn btn-light" id="nextPage">Next &rsaquo;</button>
+        </nav>
+      </section>
+    </section>
+
+    <!-- ===== FAVORITES ===== -->
+    <section id="view-favorites" class="view" aria-labelledby="favoritesTitle" hidden>
+      <h1 id="favoritesTitle" tabindex="-1">My Favorites</h1>
+      <p class="hint">Movies you marked as favorites. They are saved in this browser.</p>
+      <h2 class="sr-only">Favorite movies</h2>
+      <p class="results-info" id="favoritesInfo" aria-live="polite"></p>
+      <ul class="movie-grid" id="favoritesList"></ul>
+    </section>
+
+    <!-- ===== WATCHLIST ===== -->
+    <section id="view-watchlist" class="view" aria-labelledby="watchlistTitle" hidden>
+      <h1 id="watchlistTitle" tabindex="-1">My Watchlist</h1>
+      <p class="hint">Movies you want to watch later. They are saved in this browser.</p>
+      <h2 class="sr-only">Watchlist movies</h2>
+      <p class="results-info" id="watchlistInfo" aria-live="polite"></p>
+      <ul class="movie-grid" id="watchlistList"></ul>
+    </section>
+
+    <!-- ===== ABOUT ===== -->
+    <section id="view-about" class="view" aria-labelledby="aboutTitle" hidden>
+      <h1 id="aboutTitle" tabindex="-1">About Movie Explorer</h1>
+      <div class="panel">
+        <h2>The Project</h2>
+        <p>Movie Explorer is a single-page web application for finding movies. It was made as the term project for <strong>IT 4403: Adv Web and Mobile App</strong> (Section W01, Fall Semester 2026) at Kennesaw State University by <strong>James Chakanyuka</strong>.</p>
+        <p>Everything happens on one page. The menu, search, genre browsing, sorting, pages, movie details, Favorites and Watchlist all update without reloading.</p>
+      </div>
+      <div class="panel">
+        <h2>Technologies Used</h2>
+        <ul class="tech-list">
+          <li><strong>HTML5 and CSS3</strong> for the page structure and design (CSS Grid, Flexbox and media queries)</li>
+          <li><strong>JavaScript and jQuery</strong> for the single-page navigation and updating the page</li>
+          <li><strong>jQuery AJAX and JSON</strong> for getting movie data from the TMDB REST API</li>
+          <li><strong>localStorage</strong> for saving Favorites and the Watchlist in the browser</li>
+          <li><strong>Cloudflare Worker</strong> that keeps the TMDB API key private</li>
+          <li><strong>GitHub and GitHub Pages</strong> for the source code and hosting</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h2>Movie Data</h2>
+        <p>All movie information, posters, ratings and cast come from <a href="https://www.themoviedb.org/" target="_blank" rel="noopener noreferrer">The Movie Database (TMDB)<span class="sr-only"> (opens in a new tab)</span></a>.</p>
+        <p class="tmdb-note">This product uses the TMDB API but is not endorsed or certified by TMDB.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== movie details dialog (a native <dialog> keeps keyboard focus inside and closes with Escape) ===== -->
+  <dialog id="detailsDialog" class="details-dialog" aria-labelledby="detailsTitle">
+    <div class="dialog-head">
+      <h2 id="detailsTitle">Movie Details</h2>
+      <button type="button" class="close-btn" id="closeDetails" aria-label="Close movie details">&times;</button>
+    </div>
+    <div id="detailsBody" class="dialog-body" aria-live="polite"></div>
+  </dialog>
+
+  <footer class="site-footer">
+    <p>Movie Explorer &middot; IT 4403 Term Project &middot; Kennesaw State University</p>
+    <p>Movie data and images from <a href="https://www.themoviedb.org/" target="_blank" rel="noopener noreferrer">TMDB<span class="sr-only"> (opens in a new tab)</span></a>. This product uses the TMDB API but is not endorsed or certified by TMDB.</p>
+  </footer>
+
+  <!-- jQuery from the official CDN -->
+  <script src="https://code.jquery.com/jquery-3.8.0.min.js"
+          integrity="sha256-Qsm+tn0R947bY3ltDZv7B00PwaILR61y/Lf7Dz3Gpv4="
+          crossorigin="anonymous"></script>
+  <script src="js/api.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/movies.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    // simple message if jQuery could not be downloaded
+    if (!window.jQuery) {
+      var box = document.getElementById("appMessage");
+      box.textContent = "Movie Explorer could not load jQuery. Please check your internet connection and refresh the page.";
+      box.hidden = false;
+    }
+  </script>
+</body>
+</html>
