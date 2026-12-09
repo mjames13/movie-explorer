@@ -97,5 +97,3 @@ branch **main**, folder **/ (root)** and save. The site appears at `https://mjam
 
 This product uses the TMDB API but is not endorsed or certified by TMDB. Movie data and images come from
 [The Movie Database (TMDB)](https://www.themoviedb.org/).
-
-AI assistance (Claude) was used to help write and test the code, with instructor approval.

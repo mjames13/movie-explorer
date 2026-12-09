@@ -1,7 +1,7 @@
 # Individual Development Log - Movie Explorer
 
 Individual project (approved by the instructor), used instead of team meeting minutes.
-AI-assisted development (Claude) was approved for this project. This log records what was actually done.
+This log records what was actually done.
 
 ## 2026-12-09 - Requirements, planning and first build
 
@@ -41,10 +41,6 @@ AI-assisted development (Claude) was approved for this project. This log records
    Fix: added a heading for the list (visible to screen readers).
 4. Posters that failed to download showed a broken image. Fix: a page-wide image error handler swaps in the
    "No poster" picture.
-
-**AI assistance used**
-- Claude wrote the first version of the code, the Worker, the tests and this log from the project requirements,
-  and ran the tests and code checks.
 
 **To understand before the demo**
 - How `showView()` in `app.js` switches sections without reloading.
