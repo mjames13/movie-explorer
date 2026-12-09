@@ -146,27 +146,73 @@
 
     <!-- ===== ABOUT ===== -->
     <section id="view-about" class="view" aria-labelledby="aboutTitle" hidden>
-      <h1 id="aboutTitle" tabindex="-1">About Movie Explorer</h1>
-      <div class="panel">
-        <h2>The Project</h2>
-        <p>Movie Explorer is a single-page web application for finding movies. It was made as the term project for <strong>IT 4403: Adv Web and Mobile App</strong> (Section W01, Fall Semester 2026) at Kennesaw State University by <strong>James Chakanyuka</strong>.</p>
-        <p>Everything happens on one page. The menu, search, genre browsing, sorting, pages, movie details, Favorites and Watchlist all update without reloading.</p>
+      <h1 id="aboutTitle" tabindex="-1">About</h1>
+
+      <!-- my card at the top -->
+      <div class="about-hero about-anim">
+        <img src="assets/images/james.jpg" alt="Photo of James Chakanyuka" class="about-photo" width="150" height="150">
+        <div class="about-intro">
+          <h2>James Chakanyuka</h2>
+          <p class="about-role">Student at Kennesaw State University</p>
+          <p>I made Movie Explorer as my term project. I like movies, so I wanted an app where I can quickly find something to watch, see who is in it, and keep my own list of movies to watch later.</p>
+          <ul class="about-chips" aria-label="Course details">
+            <li>IT 4403: Adv Web and Mobile App</li>
+            <li>Section W01</li>
+            <li>Fall 2026</li>
+            <li>CCSE</li>
+          </ul>
+        </div>
       </div>
-      <div class="panel">
-        <h2>Technologies Used</h2>
-        <ul class="tech-list">
-          <li><strong>HTML5 and CSS3</strong> for the page structure and design (CSS Grid, Flexbox and media queries)</li>
-          <li><strong>JavaScript and jQuery</strong> for the single-page navigation and updating the page</li>
-          <li><strong>jQuery AJAX and JSON</strong> for getting movie data from the TMDB REST API</li>
-          <li><strong>localStorage</strong> for saving Favorites and the Watchlist in the browser</li>
-          <li><strong>Cloudflare Worker</strong> that keeps the TMDB API key private</li>
-          <li><strong>GitHub and GitHub Pages</strong> for the source code and hosting</li>
-        </ul>
-      </div>
-      <div class="panel">
-        <h2>Movie Data</h2>
-        <p>All movie information, posters, ratings and cast come from <a href="https://www.themoviedb.org/" target="_blank" rel="noopener noreferrer">The Movie Database (TMDB)<span class="sr-only"> (opens in a new tab)</span></a>.</p>
-        <p class="tmdb-note">This product uses the TMDB API but is not endorsed or certified by TMDB.</p>
+
+      <!-- a few numbers about the project -->
+      <ul class="about-stats about-anim" aria-label="Project in numbers">
+        <li><span class="stat-num">7</span><span class="stat-label">app features</span></li>
+        <li><span class="stat-num">5</span><span class="stat-label">views on one page</span></li>
+        <li><span class="stat-num">7</span><span class="stat-label">TMDB API endpoints</span></li>
+        <li><span class="stat-num">0</span><span class="stat-label">WAVE errors</span></li>
+      </ul>
+
+      <div class="about-grid">
+        <div class="panel about-anim">
+          <h2><span aria-hidden="true">🎬</span> The Project</h2>
+          <p>Movie Explorer is a single-page web application for finding movies. You can search with live suggestions, browse by genre, see popular and top-rated movies, open full details with the cast, and save movies to your Favorites and Watchlist.</p>
+          <p>Everything happens on one page. The menu, search, sorting, pages, details and lists all update without reloading.</p>
+        </div>
+
+        <div class="panel about-anim">
+          <h2><span aria-hidden="true">🛠️</span> Technologies Used</h2>
+          <ul class="tech-tags">
+            <li>HTML5</li>
+            <li>CSS3</li>
+            <li>JavaScript</li>
+            <li>jQuery</li>
+            <li>jQuery AJAX</li>
+            <li>JSON</li>
+            <li>TMDB API</li>
+            <li>localStorage</li>
+            <li>Cloudflare Workers</li>
+            <li>GitHub Pages</li>
+          </ul>
+          <p class="tmdb-note">The Cloudflare Worker keeps the TMDB API key private, so it is never in the website code.</p>
+        </div>
+
+        <div class="panel about-anim">
+          <h2><span aria-hidden="true">📚</span> What I Learned</h2>
+          <ul class="learned-list">
+            <li>Building a single-page app with jQuery</li>
+            <li>Getting data from a REST API with jQuery AJAX</li>
+            <li>Handling loading, errors and slow answers</li>
+            <li>Saving user lists with localStorage</li>
+            <li>Keeping an API key safe with a server-side Worker</li>
+            <li>Making a site accessible and testing it with WAVE</li>
+          </ul>
+        </div>
+
+        <div class="panel about-anim">
+          <h2><span aria-hidden="true">🎞️</span> Movie Data</h2>
+          <p>All movie information, posters, ratings and cast come from <a href="https://www.themoviedb.org/" target="_blank" rel="noopener noreferrer">The Movie Database (TMDB)<span class="sr-only"> (opens in a new tab)</span></a>.</p>
+          <p class="tmdb-note">This product uses the TMDB API but is not endorsed or certified by TMDB.</p>
+        </div>
       </div>
     </section>
   </main>
